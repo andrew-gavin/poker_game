@@ -17,7 +17,8 @@ class Hand():
             ("Three of a Kind", self._three_of_a_kind),
             ("Two Pairs", self._two_pair),
             ("Pair", self._pair),
-            ("High Card", self._high_card)
+            ("High Card", self._high_card),
+            ("No Cards", self._no_card)
         )
     
 
@@ -29,6 +30,8 @@ class Hand():
 
     def _royal_flush(self) -> bool:
         is_straight_flush = self._straight_flush()
+        if not is_straight_flush:
+            return False
         is_royal = self.cards[-1].rank == "Ace"
         return is_straight_flush and is_royal
 
@@ -73,8 +76,12 @@ class Hand():
     def _pair(self) -> bool:
          ranks_with_pairs = self._ranks_with_counts(2)
          return len(ranks_with_pairs) == 1
+
     def _high_card(self) -> bool:
-        return True
+        return len(self.cards) >= 2
+
+    def _no_card(self) -> bool:
+        return len(self.cards) == 0
 
     def _ranks_with_counts(self, counts):
         return {
