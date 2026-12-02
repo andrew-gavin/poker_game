@@ -1,3 +1,4 @@
+from poker.validators import HighCardValidator, NoCardValidator
 class Hand():
     def __init__(self):
         self.cards = []
@@ -25,8 +26,8 @@ class Hand():
             ("Three of a Kind", self._three_of_a_kind),
             ("Two Pairs", self._two_pair),
             ("Pair", self._pair),
-            ("High Card", self._high_card),
-            ("No Cards", self._no_card)
+            ("High Card", HighCardValidator(cards = self.cards).is_valid),
+            ("No Cards", NoCardValidator(cards = self.cards).is_valid)
         )
     
 
@@ -85,11 +86,6 @@ class Hand():
          ranks_with_pairs = self._ranks_with_counts(2)
          return len(ranks_with_pairs) == 1
 
-    def _high_card(self) -> bool:
-        return len(self.cards) >= 2
-
-    def _no_card(self) -> bool:
-        return len(self.cards) == 0
 
     def _ranks_with_counts(self, counts):
         return {
