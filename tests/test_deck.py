@@ -5,6 +5,14 @@ from poker.card import Card
 from poker.deck import Deck
 
 class DeckTest(unittest.TestCase):
+
+    def test_has_length_that_is_equal_to_count_of_cards(self):
+        deck = Deck()
+        self.assertEqual(
+            len(deck),
+            0
+        )
+
     def test_stored_no_cards_at_start(self):
         deck = Deck()
         self.assertEqual(
@@ -35,3 +43,21 @@ class DeckTest(unittest.TestCase):
         deck.shuffle()
 
         mock_shuffle.assert_called_once_with(cards)
+
+    def test_remove_specified_number_of_cards_from_deck(self):
+        ace = Card(rank = "Ace", suit = "Hearts")
+        two = Card(rank = "2", suit = "Spades")
+        cards = [ace, two]
+
+        deck = Deck()
+        deck.add_cards(cards)
+
+        self.assertEqual(
+            deck.remove_cards(1),
+            [ace]
+        )
+
+        self.assertEqual(
+            deck.cards,
+            [two]
+        )

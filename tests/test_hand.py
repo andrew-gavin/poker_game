@@ -3,6 +3,29 @@ from poker.card import Card
 from poker.hand import Hand
 
 class HandTest(unittest.TestCase):
+
+    def test_starts_out_with_no_cards(self):
+        hand = Hand()
+        self.assertEqual(hand.cards, [])
+
+    def test_shows_all_its_cards_in_technical_representation(self):
+        ace_of_spades = Card(rank = "Ace", suit = "Spades")
+        six_of_clubs = Card(rank = "6", suit = "Clubs")
+        
+        cards = [
+            ace_of_spades,
+            six_of_clubs
+        ]
+
+        hand = Hand()
+        hand.add_cards(cards)
+
+        self.assertEqual(
+            repr(hand),
+            "6 of Clubs, Ace of Spades"
+        )
+
+
     def test_receives_and_stores_cards(self):
         ace_of_spades = Card(rank = "Ace", suit = "Spades")
         six_of_clubs = Card(rank = "6", suit = "Clubs")
@@ -12,7 +35,8 @@ class HandTest(unittest.TestCase):
             six_of_clubs
         ]
 
-        hand = Hand(cards = cards)
+        hand = Hand()
+        hand.add_cards(cards)
 
         self.assertEqual(
             hand.cards,
@@ -24,7 +48,7 @@ class HandTest(unittest.TestCase):
 
 
     def test_figures_out_no_cards_is_best_rank(self):
-        hand = Hand(cards = [])
+        hand = Hand()
         self.assertEqual(
             hand.best_rank(),
             "No Cards"
@@ -35,7 +59,8 @@ class HandTest(unittest.TestCase):
             Card(rank = "Ace", suit = "Diamonds"),
             Card(rank = "7",  suit = "Clubs")
         ]
-        hand = Hand(cards = cards)
+        hand = Hand()
+        hand.add_cards(cards)
         self.assertEqual(
             hand.best_rank(),
             "High Card"
@@ -46,7 +71,8 @@ class HandTest(unittest.TestCase):
             Card(rank = "Ace", suit = "Spades"),
             Card(rank = "Ace",  suit = "Clubs")
         ]
-        hand = Hand(cards = cards)
+        hand = Hand()
+        hand.add_cards(cards)
         self.assertEqual(
             hand.best_rank(),
             "Pair"
@@ -60,7 +86,8 @@ class HandTest(unittest.TestCase):
             Card(rank = "King",  suit = "Hearts"),            
             Card(rank = "King",  suit = "Diamonds")
         ]
-         hand = Hand(cards = cards)
+         hand = Hand()
+         hand.add_cards(cards)
 
          self.assertEqual(
              hand.best_rank(),
@@ -75,7 +102,8 @@ class HandTest(unittest.TestCase):
             Card(rank = "5",  suit = "Hearts"),            
             Card(rank = "Ace",  suit = "Diamonds")
         ]
-         hand = Hand(cards = cards)
+         hand = Hand()
+         hand.add_cards(cards)
 
          self.assertEqual(
              hand.best_rank(),
@@ -90,7 +118,8 @@ class HandTest(unittest.TestCase):
             Card(rank = "9",  suit = "Hearts"),            
             Card(rank = "10",  suit = "Diamonds")
         ]
-         hand = Hand(cards = cards)
+         hand = Hand()
+         hand.add_cards(cards)
 
          self.assertEqual(
              hand.best_rank(),
@@ -101,7 +130,8 @@ class HandTest(unittest.TestCase):
         c1 = Card(rank  = "2", suit = "Hearts")
         c2 = Card(rank  = "3", suit = "Hearts")
         cards = [c1,c2]
-        hand = Hand(cards = cards)
+        hand = Hand()
+        hand.add_cards(cards)
         self.assertEqual(
             hand.best_rank(),
             "High Card"
@@ -112,7 +142,8 @@ class HandTest(unittest.TestCase):
             Card(rank = rank, suit = "Hearts")
             for rank in ["2","5","8","Jack","Ace"]
             ]
-         hand = Hand(cards = cards)
+         hand = Hand()
+         hand.add_cards(cards)
          self.assertEqual(
              hand.best_rank(),
              "Flush"
@@ -126,7 +157,8 @@ class HandTest(unittest.TestCase):
             Card(rank = "9",  suit = "Hearts"),            
             Card(rank = "9",  suit = "Diamonds")
         ]
-         hand = Hand(cards = cards)
+         hand = Hand()
+         hand.add_cards(cards)
 
          self.assertEqual(
              hand.best_rank(),
@@ -141,7 +173,8 @@ class HandTest(unittest.TestCase):
             Card(rank = "3",  suit = "Spades"),            
             Card(rank = "9",  suit = "Diamonds")
         ]
-        hand = Hand(cards = cards)
+        hand = Hand()
+        hand.add_cards(cards)
 
         self.assertEqual(
              hand.best_rank(),
@@ -157,7 +190,8 @@ class HandTest(unittest.TestCase):
             Card(rank = "6",  suit = "Hearts"),            
             Card(rank = "7",  suit = "Hearts")
         ]
-        hand = Hand(cards = cards)
+        hand = Hand()
+        hand.add_cards(cards)
 
         self.assertEqual(
              hand.best_rank(),
@@ -174,7 +208,8 @@ class HandTest(unittest.TestCase):
             Card(rank = "King",  suit = "Hearts"),            
             Card(rank = "Ace",  suit = "Hearts")
         ]
-        hand = Hand(cards = cards)
+        hand = Hand()
+        hand.add_cards(cards)
 
         self.assertEqual(
              hand.best_rank(),

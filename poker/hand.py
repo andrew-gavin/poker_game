@@ -1,9 +1,17 @@
 class Hand():
-    def __init__(self, cards):
-        copy  = cards[:]
+    def __init__(self):
+        self.cards = []
+
+
+    def add_cards(self, cards):
+        copy = self.cards[:]
+        copy.extend(cards)
         copy.sort()
         self.cards = copy
 
+    def __repr__(self):
+        cards_as_strings = [str(card) for card in self.cards]
+        return ", ".join(cards_as_strings)
 
     @property 
     def _rank_validations_from_best_to_worst(self):
