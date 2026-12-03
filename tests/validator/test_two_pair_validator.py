@@ -19,3 +19,10 @@ class TwoPairValidatorTest(unittest.TestCase):
             True
         )
 
+    def tests_returns_collection_of_cards_that_have_pairs(self):
+
+            Card(rank = "5",  suit = "Clubs"),
+            Card(rank = "King",  suit = "Diamonds"),
+            Card(rank = "King",  suit = "Hearts"),            
+            Card(rank = "Ace", suit = "Clubs"),
+            Card(rank = "Ace", suit = "Spades")
