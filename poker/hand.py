@@ -1,4 +1,8 @@
-from poker.validators import HighCardValidator, NoCardValidator
+from poker.validators import (
+    PairValidator,
+    HighCardValidator, 
+    NoCardValidator
+)
 class Hand():
     def __init__(self):
         self.cards = []
@@ -25,7 +29,7 @@ class Hand():
             ("Straight", self._straight),
             ("Three of a Kind", self._three_of_a_kind),
             ("Two Pairs", self._two_pair),
-            ("Pair", self._pair),
+            ("Pair", PairValidator(cards = self.cards).is_valid),
             ("High Card", HighCardValidator(cards = self.cards).is_valid),
             ("No Cards", NoCardValidator(cards = self.cards).is_valid)
         )
@@ -53,7 +57,7 @@ class Hand():
 
 
     def _full_house(self) -> bool:
-        return self._three_of_a_kind() and self._pair()
+        return self._three_of_a_kind() and PairValidator(cards = self.cards).is_valid()
 
     def _flush(self) -> bool:
         suits_that_occur_5_or_more_times = {
@@ -80,12 +84,6 @@ class Hand():
     def _two_pair(self) -> bool:
          ranks_with_pairs = self._ranks_with_counts(2)
          return len(ranks_with_pairs) == 2
-
-
-    def _pair(self) -> bool:
-         ranks_with_pairs = self._ranks_with_counts(2)
-         return len(ranks_with_pairs) == 1
-
 
     def _ranks_with_counts(self, counts):
         return {
