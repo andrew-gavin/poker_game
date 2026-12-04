@@ -1,4 +1,6 @@
-class PairValidator:
+from poker.validators import RankValidator
+
+class PairValidator(RankValidator):
     def __init__(self, cards):
         self.cards = cards
         self.name = "Pair"
@@ -14,18 +16,3 @@ class PairValidator:
 
 
 
-
-    def _ranks_with_counts(self, counts):
-        return {
-                rank: rank_count
-                for rank, rank_count in self._card_rank_counts.items()
-                if rank_count == counts
-            }
-
-    @property
-    def _card_rank_counts(self):
-        card_rank_counts = {}
-        for card in self.cards:
-            card_rank_counts.setdefault(card.rank, 0)
-            card_rank_counts[card.rank] += 1
-        return card_rank_counts

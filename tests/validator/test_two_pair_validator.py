@@ -4,15 +4,23 @@ from poker.card import Card
 from poker.validators import TwoPairValidator
 
 class TwoPairValidatorTest(unittest.TestCase):
+    def setUp(self):
+            self.five_of_clubs = Card(rank = "5",  suit = "Clubs")
+            self.king_of_diamonds = Card(rank = "King",  suit = "Diamonds")
+            self.king_of_hearts = Card(rank = "King",  suit = "Hearts")
+            self.ace_of_clubs = Card(rank = "Ace", suit = "Clubs")
+            self.ace_of_spades = Card(rank = "Ace", suit = "Spades")
+            
+            self.cards = [
+                self.five_of_clubs,
+                self.king_of_diamonds,
+                self.king_of_hearts,
+                self.ace_of_clubs,
+                self.ace_of_spades
+            ]
     def tests_that_cards_have_at_least_two_pairs_of_same_rank(self):
-        cards = [
-            Card(rank = "5",  suit = "Clubs"),
-            Card(rank = "King",  suit = "Diamonds"),
-            Card(rank = "King",  suit = "Hearts"),            
-            Card(rank = "Ace", suit = "Clubs"),
-            Card(rank = "Ace", suit = "Spades")
-        ]
-        validator = TwoPairValidator(cards = cards)
+
+        validator = TwoPairValidator(cards = self.cards)
 
         self.assertEqual(
             validator.is_valid(),   
@@ -21,8 +29,15 @@ class TwoPairValidatorTest(unittest.TestCase):
 
     def tests_returns_collection_of_cards_that_have_pairs(self):
 
-            Card(rank = "5",  suit = "Clubs"),
-            Card(rank = "King",  suit = "Diamonds"),
-            Card(rank = "King",  suit = "Hearts"),            
-            Card(rank = "Ace", suit = "Clubs"),
-            Card(rank = "Ace", suit = "Spades")
+
+            validator = TwoPairValidator(cards = self.cards)
+
+            self.assertEqual(
+                 validator.valid_cards(),
+                    [   
+                     self.king_of_diamonds, 
+                     self.king_of_hearts, 
+                     self.ace_of_clubs, 
+                     self.ace_of_spades
+                     ]
+            )

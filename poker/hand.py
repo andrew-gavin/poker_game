@@ -1,4 +1,6 @@
 from poker.validators import (
+    ThreeOfAKindValidator,
+    TwoPairValidator,
     PairValidator,
     HighCardValidator, 
     NoCardValidator
@@ -27,8 +29,8 @@ class Hand():
             ("Full House", self._full_house),
             ("Flush", self._flush),
             ("Straight", self._straight),
-            ("Three of a Kind", self._three_of_a_kind),
-            ("Two Pairs", self._two_pair),
+            ("Three of a Kind", ThreeOfAKindValidator(cards = self.cards).is_valid),
+            ("Two Pairs", TwoPairValidator(cards = self.cards).is_valid),
             ("Pair", PairValidator(cards = self.cards).is_valid),
             ("High Card", HighCardValidator(cards = self.cards).is_valid),
             ("No Cards", NoCardValidator(cards = self.cards).is_valid)
@@ -57,7 +59,7 @@ class Hand():
 
 
     def _full_house(self) -> bool:
-        return self._three_of_a_kind() and PairValidator(cards = self.cards).is_valid()
+        return ThreeOfAKindValidator(cards = self.cards).is_valid() and PairValidator(cards = self.cards).is_valid()
 
     def _flush(self) -> bool:
         suits_that_occur_5_or_more_times = {
@@ -76,14 +78,6 @@ class Hand():
         straight_consec_indexes = list(range(starting_rank_index, last_index + 1))
         return rank_indexes ==  straight_consec_indexes
 
-
-    def _three_of_a_kind(self) -> bool:
-         ranks_with_three_of_a_kind = self._ranks_with_counts(3)
-         return len(ranks_with_three_of_a_kind) == 1
-
-    def _two_pair(self) -> bool:
-         ranks_with_pairs = self._ranks_with_counts(2)
-         return len(ranks_with_pairs) == 2
 
     def _ranks_with_counts(self, counts):
         return {
