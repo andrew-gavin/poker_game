@@ -1,4 +1,9 @@
 from poker.validators import (
+    StraightFlushValidator,
+    Four_of_a_Kind_Validator,
+    FullHouseValidator,
+    FlushValidator,
+    StraightValidator,
     ThreeOfAKindValidator,
     TwoPairValidator,
     PairValidator,
@@ -24,11 +29,11 @@ class Hand():
     def _rank_validations_from_best_to_worst(self):
         return (
             ("Royal Flush", self._royal_flush),
-            ("Straight Flush", self._straight_flush),
-            ("Four of a Kind", self._four_of_a_kind),
-            ("Full House", self._full_house),
-            ("Flush", self._flush),
-            ("Straight", self._straight),
+            ("Straight Flush", StraightFlushValidator(cards = self.cards).is_valid),
+            ("Four of a Kind", Four_of_a_Kind_Validator(cards = self.cards).is_valid),
+            ("Full House", FullHouseValidator(cards = self.cards).is_valid),
+            ("Flush", FlushValidator(cards = self.cards).is_valid),
+            ("Straight", StraightValidator(cards = self.cards).is_valid),
             ("Three of a Kind", ThreeOfAKindValidator(cards = self.cards).is_valid),
             ("Two Pairs", TwoPairValidator(cards = self.cards).is_valid),
             ("Pair", PairValidator(cards = self.cards).is_valid),
@@ -44,60 +49,8 @@ class Hand():
                 return name
 
     def _royal_flush(self) -> bool:
-        is_straight_flush = self._straight_flush()
+        is_straight_flush = StraightFlushValidator(cards = self.cards).is_valid()
         if not is_straight_flush:
             return False
         is_royal = self.cards[-1].rank == "Ace"
         return is_straight_flush and is_royal
-
-    def _straight_flush(self) -> bool:
-        return self._straight() and self._flush()
-
-    def _four_of_a_kind(self):
-        ranks_with_four_of_a_kind = self._ranks_with_counts(4)
-        return len(ranks_with_four_of_a_kind) == 1
-
-
-    def _full_house(self) -> bool:
-        return ThreeOfAKindValidator(cards = self.cards).is_valid() and PairValidator(cards = self.cards).is_valid()
-
-    def _flush(self) -> bool:
-        suits_that_occur_5_or_more_times = {
-            suit: suit_count
-            for suit, suit_count  in self._card_suit_counts.items()
-            if suit_count >= 5
-        }
-        return len(suits_that_occur_5_or_more_times) == 1
-
-    def _straight(self) -> bool:
-        if len(self.cards) < 5:
-            return False
-        rank_indexes = [card.rank_index for card in self.cards]
-        starting_rank_index = rank_indexes[0]
-        last_index = rank_indexes[-1]
-        straight_consec_indexes = list(range(starting_rank_index, last_index + 1))
-        return rank_indexes ==  straight_consec_indexes
-
-
-    def _ranks_with_counts(self, counts):
-        return {
-                rank: rank_count
-                for rank, rank_count in self._card_rank_counts.items()
-                if rank_count == counts
-            }
-
-    @property
-    def _card_suit_counts(self):
-        card_suit_counts = {}
-        for card in self.cards:
-            card_suit_counts.setdefault(card.suit, 0)
-            card_suit_counts[card.suit] += 1
-        return card_suit_counts
-
-    @property
-    def _card_rank_counts(self):
-        card_rank_counts = {}
-        for card in self.cards:
-            card_rank_counts.setdefault(card.rank, 0)
-            card_rank_counts[card.rank] += 1
-        return card_rank_counts
