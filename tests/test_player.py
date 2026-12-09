@@ -49,3 +49,18 @@ class PlayerTest(unittest.TestCase):
             player.wants_to_fold(),
             False
         )
+    def test_is_sorted_by_best_hand(self):
+        mockhand1 = MagicMock()
+        mockhand2 = MagicMock()
+        mockhand1.best_rank.return_value = (0, "Royal Flush", [])
+        mockhand2.best_rank.return_value = (2, "Four of a Kind", [])
+
+
+        player1 = Player(name = "Tobias", hand = mockhand1)
+        player2 = Player(name = "Fred", hand = mockhand2)
+        
+        players =  [player1, player2]
+        self.assertEqual(
+            max(players),
+            player1
+        )

@@ -1,6 +1,7 @@
 import unittest
 from poker.card import Card
 from poker.hand import Hand
+from poker.validators import PairValidator
 
 class HandTest(unittest.TestCase):
 
@@ -46,38 +47,23 @@ class HandTest(unittest.TestCase):
             ]
         )
 
+    def test_interacts_with_validator_to_get_winning_hand(self):
+        class HandWithOneValidator(Hand):
+            VALIDATORS = (PairValidator,)
 
-    def test_figures_out_four_of_a_kind_is_best_rank(self):
+        hand = HandWithOneValidator()
+        ace_of_spades = Card(rank = "Ace", suit = "Spades")
+        ace_of_hearts = Card(rank = "Ace", suit = "Hearts")
+
         cards = [
-            Card(rank = "3",  suit = "Hearts"),
-            Card(rank = "3", suit = "Diamonds"),
-            Card(rank = "3", suit = "Clubs"),
-            Card(rank = "3",  suit = "Spades"),            
-            Card(rank = "9",  suit = "Diamonds")
+            ace_of_hearts,
+            ace_of_spades
         ]
-        hand = Hand()
-        hand.add_cards(cards)
+
+        hand = HandWithOneValidator()
+        hand.add_cards(cards = cards)
 
         self.assertEqual(
-             hand.best_rank(),
-             "Four of a Kind"
-         )
-
-
-
-
-    def test_figures_out_royal_flush_is_best_rank(self):
-        cards = [
-            Card(rank = "10",  suit = "Hearts"),
-            Card(rank = "Jack", suit = "Hearts"),
-            Card(rank = "Queen", suit = "Hearts"),
-            Card(rank = "King",  suit = "Hearts"),            
-            Card(rank = "Ace",  suit = "Hearts")
-        ]
-        hand = Hand()
-        hand.add_cards(cards)
-
-        self.assertEqual(
-             hand.best_rank(),
-             "Royal Flush"
-         )
+            hand.best_rank(),
+            (0,"Pair",[ace_of_hearts, ace_of_spades])
+        )

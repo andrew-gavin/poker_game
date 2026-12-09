@@ -20,4 +20,11 @@ game = Game(deck = deck, players = players)
 
 game.play()
 
-# from main import deck, cards, game, hand1, hand2, player1, player2
+for player in players:
+    print(f"{player.name} receives a {player.hand}.")
+    index, hand_name, hand_cards = player.best_hand()
+    hand_card_strings = [str(cards) for cards in hand_cards]
+    hand_card_strings = " and ".join(hand_card_strings)
+    print(f"{player.name} has a {hand_name} with a {hand_card_strings}.")
+winner = max(players)
+print(f"The winner is {winner.name}")
