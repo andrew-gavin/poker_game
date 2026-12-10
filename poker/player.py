@@ -1,6 +1,7 @@
 class Player():
-    def __init__(self, name, hand):
+    def __init__(self, name, amount_they_have, hand):
         self.name = name
+        self.amount_they_have = amount_they_have
         self.hand = hand
 
     def __gt__(self, other):
@@ -14,10 +15,16 @@ class Player():
 
     def add_cards(self, cards):
         self.hand.add_cards(cards)
-        
 
     def wants_to_fold(self):
         # if self.wager_amount < self.amount_they_have:
         #     return True
         return False
+
+    def gain_money(self, money):
+        new_amount = self.amount_they_have + money
+        self.amount_they_have = new_amount
     
+    def lose_money(self, money):
+        new_amount = self.amount_they_have - money
+        self.amount_they_have = new_amount

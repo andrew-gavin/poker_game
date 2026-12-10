@@ -3,22 +3,10 @@ from poker.deck import Deck
 from poker.game import Game
 from poker.hand import Hand
 from poker.player import Player
-
-# deck = Deck()
-# cards = Card.create_std_52_cards()
-# deck.add_cards(cards)
+from poker.betting import Betting
 
 
-# hand1 = Hand()
-# hand2 = Hand()
-
-# player1 = Player(name = "Boris", hand = hand1)
-# player2 = Player(name = "Bob", hand = hand2)
-# players = [player1, player2]
-# game = Game(deck = deck, players = players)
-
-# game.play()
-player_names = ["Boris", "Bob"]
+player_dict = {"Boris": 100, "Bob": 100}
 deck = Deck()
 
 def setup():
@@ -28,9 +16,9 @@ def setup():
 
     #give cards to players
     players = []
-    for name in player_names:
+    for name, amount_they_have in player_dict.items():
         hand = Hand()
-        player = Player(name = name, hand = hand)
+        player = Player(name = name, amount_they_have = amount_they_have, hand = hand)
         players.append(player)
     return players
 
@@ -39,11 +27,20 @@ players = setup()
 game = Game(deck = deck, players = players)
 game.play()
 
+bets = Betting(players)
+wagers = bets.amount_to_wager()
 for player in players:
     print(f"{player.name} receives a {player.hand}.")
     index, hand_name, hand_cards = player.best_hand()
     hand_card_strings = [str(cards) for cards in hand_cards]
     hand_card_strings = " and ".join(hand_card_strings)
     print(f"{player.name} has a {hand_name} with a {hand_card_strings}.")
+    wager = wagers[player.name]
+    print(f"{player.name} has {player.amount_they_have}")
+    print(f"{player.name} bets {wager}")
+    bets.players_win_or_lose_wagers(wagers = wagers)
+
+for name, wager in wagers.items():
+    print(f"{name} bets {wager}")
 winner = max(players)
 print(f"The winner is {winner.name}")

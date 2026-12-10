@@ -6,10 +6,11 @@ from poker.hand import Hand
 from poker.card import Card
 
 class PlayerTest(unittest.TestCase):
-    def test_stores_names_and_cards(self):
+    def test_stores_names_and_money_and_cards(self):
         hand = Hand()
-        player = Player(name = "Boris", hand = hand)
+        player = Player(name = "Boris", amount_they_have = 100, hand = hand)
         self.assertEqual(player.name, "Boris")
+        self.assertEqual(player.amount_they_have, 100)
         self.assertEqual(player.hand, hand)
 
 
@@ -17,7 +18,7 @@ class PlayerTest(unittest.TestCase):
         mock_hand = MagicMock()
         mock_hand.best_rank.return_value = "Straight Flush"
         
-        player = Player(name = "Boris", hand = mock_hand)
+        player = Player(name = "Boris", amount_they_have = 100, hand = mock_hand)
 
         self.assertEqual(
             player.best_hand(),
@@ -30,7 +31,7 @@ class PlayerTest(unittest.TestCase):
     def test_passes_new_cards_to_hand(self):
         mock_hand = MagicMock()
 
-        player = Player(name = "Harry", hand = mock_hand)
+        player = Player(name = "Harry", amount_they_have = 100, hand = mock_hand)
 
 
         cards = [
@@ -44,7 +45,7 @@ class PlayerTest(unittest.TestCase):
         mock_hand.add_cards.assert_called_once_with(cards)
 
     def test_decides_to_continue_or_drop_out(self):
-        player = Player(name = "Boris", hand = Hand())
+        player = Player(name = "Boris", amount_they_have = 100, hand = Hand())
         self.assertEqual(
             player.wants_to_fold(),
             False
@@ -56,11 +57,31 @@ class PlayerTest(unittest.TestCase):
         mockhand2.best_rank.return_value = (2, "Four of a Kind", [])
 
 
-        player1 = Player(name = "Tobias", hand = mockhand1)
-        player2 = Player(name = "Fred", hand = mockhand2)
+        player1 = Player(name = "Tobias", amount_they_have = 100, hand = mockhand1)
+        player2 = Player(name = "Fred", amount_they_have = 100, hand = mockhand2)
         
         players =  [player1, player2]
         self.assertEqual(
             max(players),
             player1
+        )
+
+    def test_player_gains_or_loses_wager(self):
+        mockhand1 = MagicMock()
+        mockhand1.best_rank.return_value = (0, "Royal Flush", [])
+        player1 = Player(name = "Tobias", amount_they_have = 100, hand = mockhand1)
+        mockhand2 = MagicMock()
+        mockhand2.best_rank.return_value = (0, "High Card", [])
+        player2 = Player(name = "Connor", amount_they_have = 100, hand = mockhand1)
+
+        player1.gain_money(money = 100)
+        player2.lose_money(money = 50)
+
+        self.assertEqual(
+            player1.amount_they_have,
+            200
+        )
+        self.assertEqual(
+            player2.amount_they_have,
+            50
         )
