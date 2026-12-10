@@ -4,20 +4,39 @@ from poker.game import Game
 from poker.hand import Hand
 from poker.player import Player
 
+# deck = Deck()
+# cards = Card.create_std_52_cards()
+# deck.add_cards(cards)
+
+
+# hand1 = Hand()
+# hand2 = Hand()
+
+# player1 = Player(name = "Boris", hand = hand1)
+# player2 = Player(name = "Bob", hand = hand2)
+# players = [player1, player2]
+# game = Game(deck = deck, players = players)
+
+# game.play()
+player_names = ["Boris", "Bob"]
 deck = Deck()
-cards = Card.create_std_52_cards()
-deck.add_cards(cards)
 
-#> from main import deck, cards, hand, hand2, player1, player2
+def setup():
+    #add cards to deck
+    cards = Card.create_std_52_cards()
+    deck.add_cards(cards)
 
-hand1 = Hand()
-hand2 = Hand()
+    #give cards to players
+    players = []
+    for name in player_names:
+        hand = Hand()
+        player = Player(name = name, hand = hand)
+        players.append(player)
+    return players
 
-player1 = Player(name = "Boris", hand = hand1)
-player2 = Player(name = "Bob", hand = hand2)
-players = [player1, player2]
+
+players = setup()
 game = Game(deck = deck, players = players)
-
 game.play()
 
 for player in players:
