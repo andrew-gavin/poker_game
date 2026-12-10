@@ -31,4 +31,6 @@ Tests live in the `tests/` directory.
 
 ## Credits
 
-Worked with Applied Python Projects from PAKT on coursera
+Basic game Applied Python Projects from PAKT on coursera. 
+Further work developed out by Andrew Gavin 
+
