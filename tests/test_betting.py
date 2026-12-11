@@ -31,6 +31,7 @@ class BettingTest(unittest.TestCase):
         hc_hand.add_cards(cards = high_card)
         self.player1 = Player(name = "Boris", amount_they_have = 100, hand = rf_hand)
         self.player2 = Player(name = "Dorothy", amount_they_have = 100, hand = hc_hand)
+        self.player3 = Player(name = "Timothy", amount_they_have = 150, hand = hc_hand)
     
     def test_amount_to_wager_returns_dictionary_with_wagers(self):
 
@@ -44,23 +45,37 @@ class BettingTest(unittest.TestCase):
              }
         )
 
-    def test_players_gain_or_lose_money_depending_on_cards(self):
-
+    def test_finds_bet_for_this_round(self):
         players = [self.player1, self.player2]
         betting_obj = Betting(players = players) 
         wagers = betting_obj.amount_to_wager()
+        self.assertEqual(
+            betting_obj.round_bet_amount(wagers = wagers),
+            100
+        )
 
-        betting_obj.players_win_or_lose_wagers(wagers = wagers)
+    def test_players_gain_or_lose_money_depending_on_cards(self):
+        
+            
+        players = [self.player1, self.player2, self.player3]
+        betting_obj = Betting(players = players) 
+        wagers = betting_obj.amount_to_wager()
 
+        round_bet = betting_obj.round_bet_amount(wagers = wagers)
+        betting_obj.players_win_or_lose_wagers(bet = round_bet)
+        
         self.assertEqual(
             self.player1.amount_they_have,
-            110
+            300
         )
         self.assertEqual(
             self.player2.amount_they_have,
-            90
+            0
         )
-
+        self.assertEqual(
+            self.player3.amount_they_have,
+            50
+        )
 
 
   

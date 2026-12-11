@@ -25,15 +25,17 @@ class Betting():
             wagers[player.name] = self.wager_amounts_depending_on_hand[best_hand_name]
         return wagers
 
+    def round_bet_amount(self, wagers):
+        return (max(wagers.values()))
 
-    def players_win_or_lose_wagers(self, wagers):
+    def players_win_or_lose_wagers(self, bet):
         winnings = 0
         winner = self._finds_winner()
         for player in self.players:
             if player.name != winner:
-                wager_amount = wagers[player.name]
+                wager_amount = bet
                 player.lose_money(wager_amount)
-                winnings += wager_amount
+                winnings += wager_amount # win the bets of EVERY player 
         for player in self.players:
             if player.name == winner:
                 player.gain_money(winnings)

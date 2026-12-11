@@ -29,6 +29,7 @@ game.play()
 
 bets = Betting(players)
 wagers = bets.amount_to_wager()
+round_bet = bets.round_bet_amount(wagers = wagers)
 for player in players:
     print(f"{player.name} receives a {player.hand}.")
     index, hand_name, hand_cards = player.best_hand()
@@ -38,7 +39,7 @@ for player in players:
     wager = wagers[player.name]
     print(f"{player.name} has {player.amount_they_have}")
     print(f"{player.name} bets {wager}")
-    bets.players_win_or_lose_wagers(wagers = wagers)
+    bets.players_win_or_lose_wagers(round_bet)
 
 for name, wager in wagers.items():
     print(f"{name} bets {wager}")
