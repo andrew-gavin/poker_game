@@ -1,4 +1,4 @@
-
+from poker.betting import Betting
 
 class Round():
 
@@ -31,6 +31,9 @@ class Round():
             player.add_cards(two_cards)
 
     def _make_bets(self):
+        bets = Betting(players = self.players)
+        wager_amount = bets.amount_to_wager()
+        round_bet_amount = bets.round_bet_amount(wagers = wager_amount)
         for player in self.players:
             if player.wants_to_fold():
                 self.players.remove(player)

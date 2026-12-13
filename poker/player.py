@@ -16,8 +16,6 @@ class Player():
     def add_cards(self, cards):
         self.hand.add_cards(cards)
 
- 
-
     def gain_money(self, money):
         new_amount = self.amount_they_have + money
         self.amount_they_have = new_amount
@@ -26,7 +24,7 @@ class Player():
         new_amount = self.amount_they_have - money
         self.amount_they_have = new_amount
 
-    def wants_to_fold(self):
-        # if self.wager_amount < self.amount_they_have:
-        #     return True
+    def wants_to_fold(self, wager_amount):
+        if wager_amount > self.amount_they_have:
+            return True
         return False

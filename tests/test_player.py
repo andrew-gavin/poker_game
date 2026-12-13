@@ -47,7 +47,7 @@ class PlayerTest(unittest.TestCase):
     def test_decides_to_continue_or_drop_out(self):
         player = Player(name = "Boris", amount_they_have = 100, hand = Hand())
         self.assertEqual(
-            player.wants_to_fold(),
+            player.wants_to_fold(wager_amount = 0),
             False
         )
     def test_is_sorted_by_best_hand(self):
@@ -84,4 +84,13 @@ class PlayerTest(unittest.TestCase):
         self.assertEqual(
             player2.amount_they_have,
             50
+        )
+
+    def test_players_fold_if_they_dont_have_enough(self):
+        mockhand1 = MagicMock()
+        player1 = Player(name = "Tobias", amount_they_have = 10, hand = mockhand1)
+        wager = 100
+        self.assertEqual(
+            player1.wants_to_fold(wager_amount = wager),
+            True
         )

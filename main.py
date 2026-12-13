@@ -24,7 +24,7 @@ def setup():
 
 
 players = setup()
-game = Game(deck = deck, players = players)
+game = Round(deck = deck, players = players)
 game.play()
 
 bets = Betting(players)
