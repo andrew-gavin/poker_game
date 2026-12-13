@@ -35,7 +35,7 @@ class Round():
         wager_amount = bets.amount_to_wager()
         round_bet_amount = bets.round_bet_amount(wagers = wager_amount)
         for player in self.players:
-            if player.wants_to_fold():
+            if player.wants_to_fold(round_bet_amount):
                 self.players.remove(player)
 
 

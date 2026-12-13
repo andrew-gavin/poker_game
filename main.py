@@ -9,18 +9,7 @@ from poker.betting import Betting
 player_dict = {"Boris": 100, "Bob": 100}
 deck = Deck()
 
-def setup():
-    #add cards to deck
-    cards = Card.create_std_52_cards()
-    deck.add_cards(cards)
 
-    #give cards to players
-    players = []
-    for name, amount_they_have in player_dict.items():
-        hand = Hand()
-        player = Player(name = name, amount_they_have = amount_they_have, hand = hand)
-        players.append(player)
-    return players
 
 
 players = setup()
