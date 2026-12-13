@@ -1,4 +1,5 @@
 # poker_game
+WIP
 
 A Python implementation of a 7-card poker game, built for practice. Each player is dealt seven cards from a standard 52-card deck, and the game evaluates each player's best 5-card hand (high card, pairs, two pairs, full house, and so on) to determine the winner.
 
@@ -30,8 +31,9 @@ The winner is Boris
 - `poker/deck.py` — holds and shuffles the deck, dealing cards to players.
 - `poker/hand.py` — represents the cards held by a player.
 - `poker/player.py` — represents a player and their hand.
-- `poker/game.py` — runs the game: deals cards and picks the winner.
-- `poker/betting.py` - runs the betting functionality - WIP
+- `poker/round.py` — runs the round: deals cards and picks the winner.
+- `poker/betting.py` — runs the betting functionality 
+- `poker/game.py` — runs the game for a specified number of rounds - very much WIP
 - Hand validators rank each player's cards and compare them to decide who wins.
 
 Tests live in the `tests/` directory.
