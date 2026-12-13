@@ -11,11 +11,17 @@ python3 main.py
 Example output:
 
 ```
-Boris receives a 4 of Clubs, 4 of Diamonds, 9 of Clubs, 9 of Spades, Jack of Clubs, Queen of Diamonds, Ace of Hearts.
-Boris has a Two Pairs with a 4 of Clubs and 4 of Diamonds and 9 of Clubs and 9 of Spades.
-Bob receives a 4 of Clubs, 4 of Diamonds, 4 of Spades, 9 of Clubs, Jack of Clubs, Queen of Diamonds, Queen of Spades.
-Bob has a Full House with a 4 of Clubs and 4 of Diamonds and 4 of Spades and Queen of Diamonds and Queen of Spades.
-The winner is Bob
+Boris receives a 2 of Hearts, 7 of Diamonds, 7 of Hearts, 9 of Spades, Jack of Hearts, King of Clubs, Ace of Spades.
+Boris has a Pair with a 7 of Diamonds and 7 of Hearts.
+Boris has 100
+Boris bets 20
+Bob receives a 2 of Hearts, 4 of Diamonds, 7 of Diamonds, 9 of Hearts, Jack of Hearts, King of Clubs, Ace of Spades.
+Bob has a High Card with a Ace of Spades.
+Bob has 80
+Bob bets 10
+Boris bets 20
+Bob bets 10
+The winner is Boris
 ```
 
 ## What it does
@@ -25,12 +31,17 @@ The winner is Bob
 - `poker/hand.py` — represents the cards held by a player.
 - `poker/player.py` — represents a player and their hand.
 - `poker/game.py` — runs the game: deals cards and picks the winner.
+- `poker/betting.py` - runs the betting functionality - WIP
 - Hand validators rank each player's cards and compare them to decide who wins.
 
 Tests live in the `tests/` directory.
 
+## TODO:
+- improve betting functionality so it can run within game.py
+- add rounds so current game.py is one round. each round reinitialises with same players carrying over amount they have from last round. Deck and cards reinitialised from scratch
+
 ## Credits
 
-Basic game Applied Python Projects from PAKT on coursera. 
+Basic game Applied Python Projects from PAKT on coursera.   
 Further work developed out by Andrew Gavin 
 

@@ -1,11 +1,11 @@
 import unittest
 from unittest.mock import MagicMock, call
 
-from poker.game import Game
+from poker.round import Round
 from poker.card import Card
 
 
-class GameTests(unittest.TestCase):
+class RoundTests(unittest.TestCase):
     def setUp(self):
         self.first_two_cards = [
             Card(rank = "Ace", suit = "Hearts"),
@@ -33,32 +33,32 @@ class GameTests(unittest.TestCase):
             MagicMock(),
             MagicMock()
         ]
-        game = Game(
+        round = Round(
             deck = deck,
             players = players
         )
 
         self.assertEqual(
-            game.deck,
+           round.deck,
             deck
         )
         self.assertEqual(
-            game.players,
+            round.players,
             players
         )
 
-    def test_game_play_shuffles_deck(self):
+    def test_Round_play_shuffles_deck(self):
         mock_deck = MagicMock()
         players = [
             MagicMock(),
             MagicMock()
         ]
-        game = Game(
+        round = Round(
             deck = mock_deck,
             players = players
         )
 
-        game.play()
+        round.play()
 
         mock_deck.shuffle.assert_called_once()
 
@@ -84,12 +84,12 @@ class GameTests(unittest.TestCase):
             mock_player2
         ]
 
-        game_round = Game(
+        Round_round = Round(
             deck = mock_deck,
             players = players
         )
 
-        game_round.play()
+        Round_round.play()
 
         # testing remove cards invoked twice (once for each player)
         mock_deck.remove_cards.assert_has_calls([
@@ -109,10 +109,10 @@ class GameTests(unittest.TestCase):
         player1.wants_to_fold.return_value = True
         player2.wants_to_fold.return_value = False
         players = [player1, player2]
-        game = Game(deck = deck, players = players)
-        game.play()
+        round = Round(deck = deck, players = players)
+        round.play()
         self.assertEqual(
-            game.players, 
+            round.players, 
             [player2]
         )
 
@@ -133,8 +133,8 @@ class GameTests(unittest.TestCase):
             self.river_card
         ]
 
-        game = Game(deck = mock_deck, players = players)
-        game.play()
+        round = Round(deck = mock_deck, players = players)
+        round.play()
         
         mock_deck.remove_cards.assert_has_calls([call(3), call(1), call(1)])
         

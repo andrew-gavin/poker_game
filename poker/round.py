@@ -1,6 +1,6 @@
 
 
-class Game():
+class Round():
 
     def __init__(self, deck, players):
         self.players = players
