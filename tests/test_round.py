@@ -1,8 +1,10 @@
 import unittest
-from unittest.mock import MagicMock, call, patch
+from unittest.mock import MagicMock, call
 
 from poker.round import Round
 from poker.card import Card
+from poker.hand import Hand
+from poker.player import Player
 
 
 class RoundTests(unittest.TestCase):
@@ -24,18 +26,28 @@ class RoundTests(unittest.TestCase):
         ]
         self.turn_card = Card(rank = "Jack", suit = "Hearts")
         self.river_card = Card(rank = "Queen", suit = "Diamonds")
-    
-    
+
+        self.player1 = Player(name = "Boris", amount_they_have = 50, hand = Hand())
+        self.player2 = Player(name = "Boris2", amount_they_have = 50, hand = Hand())
+        self.players = [self.player1, self.player2]
+
+    def _mock_deck(self): # helper funciton for creating mock deck for different tests
+        mock_deck = MagicMock()
+        mock_deck.remove_cards.side_effect = [
+            self.first_two_cards,
+            self.next_two_cards,
+            self.flop_cards,
+            [self.turn_card],
+            [self.river_card]
+        ]
+        return mock_deck
+
     def test_stores_deck_and_players(self):
 
         deck = MagicMock()
-        players = [
-            MagicMock(),
-            MagicMock()
-        ]
         round = Round(
             deck = deck,
-            players = players
+            players = self.players
         )
 
         self.assertEqual(
@@ -44,21 +56,15 @@ class RoundTests(unittest.TestCase):
         )
         self.assertEqual(
             round.players,
-            players
+            self.players
         )
 
     def test_round_play_shuffles_deck(self):
-        mock_deck = MagicMock()
-        players = [
-            MagicMock(),
-            MagicMock()
-        ]
-        for player in players:
-            player.best_hand.return_value = (0, "High Card")
-            player.wants_to_fold.return_value = False
+        mock_deck = self._mock_deck()
+
         round = Round(
             deck = mock_deck,
-            players = players
+            players = self.players
         )
 
         round.play()
@@ -67,31 +73,11 @@ class RoundTests(unittest.TestCase):
 
     def test_deals_two_initial_cards_from_deck_to_each_player(self):
 
-
-
-        mock_deck = MagicMock()
-        mock_deck.remove_cards.side_effect = [self.first_two_cards, 
-                                              self.next_two_cards, 
-                                              self.flop_cards,
-                                              self.turn_card,
-                                              self.river_card
-                                              ]
-
-        mock_player1 = MagicMock()
-        mock_player2 = MagicMock()
-        mock_player1.best_hand.return_value = (0, "High Card")
-        mock_player2.best_hand.return_value = (0, "High Card")
-        mock_player1.wants_to_fold.return_value = False
-        mock_player2.wants_to_fold.return_value = False
-
-        players = [
-            mock_player1,
-            mock_player2
-        ]
+        mock_deck = self._mock_deck()
 
         Round_round = Round(
             deck = mock_deck,
-            players = players
+            players = self.players
         )
 
         Round_round.play()
@@ -100,81 +86,43 @@ class RoundTests(unittest.TestCase):
         mock_deck.remove_cards.assert_has_calls([
             call(2), call(2)
         ])
-
-        # testing that it is calling add_cards not that it actually is 
-        # thats tested in player tests
-        
-        mock_player1.add_cards.assert_has_calls([call(self.first_two_cards)])
-        mock_player2.add_cards.assert_has_calls([call(self.next_two_cards)])
+        for card in self.first_two_cards:
+            self.assertIn(card, self.player1.hand.cards)
+        for card in self.next_two_cards:
+            self.assertIn(card, self.player2.hand.cards)
 
     def test_removes_player_if_unwilling_to_bet(self):
-        deck = MagicMock()
-        player1 = MagicMock()
-        player2 = MagicMock()
-        player1.wants_to_fold.return_value = True
-        player2.wants_to_fold.return_value = False
-        player1.best_hand.return_value = (0, "High Card")
-        player2.best_hand.return_value = (0, "High Card")
-        players = [player1, player2]
-        round = Round(deck = deck, players = players)
+        mock_deck = self._mock_deck()
+
+        self.player1.amount_they_have = 5
+
+        round = Round(deck = mock_deck, players = self.players)
         round.play()
+
         self.assertEqual(
-            round.players, 
-            [player2]
+            round.players,
+            [self.player2]
         )
 
-
     def test_deals_each_player_3flop_1turn_1river_card(self):
-        player1 = MagicMock()
-        player1.wants_to_fold.return_value = False
-        player2 = MagicMock()
-        player2.wants_to_fold.return_value = False
-        player1.best_hand.return_value = (0, "High Card")
-        player2.best_hand.return_value = (0, "High Card")
-        players = [player1, player2]
+        mock_deck = self._mock_deck()
 
-        mock_deck = MagicMock()
-        mock_deck.remove_cards.side_effect = [
-            self.first_two_cards,
-            self.next_two_cards,
-            self.flop_cards,
-            self.turn_card,
-            self.river_card
-        ]
-
-        round = Round(deck = mock_deck, players = players)
+        round = Round(deck = mock_deck, players = self.players)
         round.play()
-        
+
         mock_deck.remove_cards.assert_has_calls([call(3), call(1), call(1)])
-        
-        calls = [call(self.flop_cards), 
-                 call(self.turn_card), 
-                 call(self.river_card)
-                 ]
-        for player in players:
-            player.add_cards.assert_has_calls(calls)
+
+        community_cards = self.flop_cards + [self.turn_card, self.river_card]
+        for player in self.players:
+            for card in community_cards:
+                self.assertIn(card, player.hand.cards)
 
     def test_players_make_bets_when_round_plays(self):
-        player1 = MagicMock()
-        player1.wants_to_fold.return_value = False
-        player2 = MagicMock()
-        player2.wants_to_fold.return_value = False
-        player1.best_hand.return_value = (0, "High Card")
-        player2.best_hand.return_value = (0, "High Card")
-        players = [player1, player2]
+        mock_deck = self._mock_deck()
 
-        mock_deck = MagicMock()
+        round = Round(deck = mock_deck, players = self.players)
+        round.play()
 
-        with patch("poker.round.Betting") as mock_betting:
-            round = Round(deck = mock_deck, players = players)
-            round.play()
-
-        # one betting stage per deal:  cards, flop, turn, river
-        self.assertEqual(mock_betting.call_count, 4)
-        for betting_call in mock_betting.call_args_list:
-            self.assertEqual(
-                betting_call,
-                call(players = players)
-            )
-        mock_betting.return_value.amount_to_wager.assert_called()
-        mock_betting.return_value.round_bet_amount.assert_called()
+        # the round bet is the largest wager produced 
+        self.assertEqual(round.round_bet_amount, 10)
+        self.assertEqual(round.players, self.players)

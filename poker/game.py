@@ -23,7 +23,7 @@ class Game():
             hand = Hand()
             player = Player(name = name, amount_they_have = amount_they_have, hand = hand)
             players_objects.append(player)
-        return players_objects
+        return players_objects, self.deck # return cards and deck
 
     def play_game(self):
         # define a round object 

@@ -33,36 +33,24 @@ class BettingTest(unittest.TestCase):
         self.player2 = Player(name = "Dorothy", amount_they_have = 100, hand = hc_hand)
         self.player3 = Player(name = "Timothy", amount_they_have = 150, hand = hc_hand)
     
-    def test_amount_to_wager_returns_dictionary_with_wagers(self):
+    def test_amount_to_wager_returns_highest_wager_value(self):
 
         players = [self.player1, self.player2]
         betting_obj = Betting(players = players) 
 
         self.assertEqual(
             betting_obj.amount_to_wager(),
-            {"Boris": 100,
-             "Dorothy": 10
-             }
-        )
-
-    def test_finds_bet_for_this_round(self):
-        players = [self.player1, self.player2]
-        betting_obj = Betting(players = players) 
-        wagers = betting_obj.amount_to_wager()
-        self.assertEqual(
-            betting_obj.round_bet_amount(wagers = wagers),
             100
         )
+
 
     def test_players_gain_or_lose_money_depending_on_cards(self):
         
             
         players = [self.player1, self.player2, self.player3]
         betting_obj = Betting(players = players) 
-        wagers = betting_obj.amount_to_wager()
-
-        round_bet = betting_obj.round_bet_amount(wagers = wagers)
-        betting_obj.players_win_or_lose_wagers(bet = round_bet)
+        round_bet = betting_obj.amount_to_wager()
+        betting_obj.players_win_or_lose_wagers(round_bet = round_bet)
         
         self.assertEqual(
             self.player1.amount_they_have,
@@ -77,6 +65,23 @@ class BettingTest(unittest.TestCase):
             50
         )
 
+    def test_is_pot_defined(self):
+        players = [self.player1, self.player2, self.player3]
+        betting_obj = Betting(players = players)
+        self.assertEqual(
+            betting_obj.pot,
+            0
+        )
+
+    def test_amount_to_wager_changes_with_new_higher_wager_amounts(self):
+        players = [self.player1, self.player2, self.player3]
+        betting_obj = Betting(players = players) 
+        wager = 50
+        new_wager = betting_obj.amount_to_wager(current_wager = wager)
+        self.assertEqual(
+            new_wager,
+            100
+        )
 
   
         

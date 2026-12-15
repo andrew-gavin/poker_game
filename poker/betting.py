@@ -16,29 +16,36 @@ class Betting():
     }
 
     def __init__(self, players):
+        self._pot = 0
         self.players = players
 
-    def amount_to_wager(self):
-        wagers = {}
+    @property
+    def pot(self):
+        return self._pot
+
+
+    def amount_to_wager(self, current_wager = None):
+        wagers = []
         for player in self.players:
             best_hand_name = player.best_hand()[1]
-            wagers[player.name] = self.wager_amounts_depending_on_hand[best_hand_name]
-        return wagers
+            wagers.append(self.wager_amounts_depending_on_hand[best_hand_name])
+        new_wager = max(wagers)
+        if current_wager is None:
+            return new_wager
+        else:
+            return max([current_wager, new_wager])
 
-    def round_bet_amount(self, wagers):
-        return (max(wagers.values()))
 
-    def players_win_or_lose_wagers(self, bet):
+    def players_win_or_lose_wagers(self, round_bet):
         winnings = 0
         winner = self._finds_winner()
         for player in self.players:
             if player.name != winner:
-                wager_amount = bet
-                player.lose_money(wager_amount)
-                winnings += wager_amount # win the bets of EVERY player 
+                player.lose_money(round_bet)
+                self._pot += round_bet # win the bets of EVERY player 
         for player in self.players:
             if player.name == winner:
-                player.gain_money(winnings)
+                player.gain_money(self._pot)
 
     def _finds_winner(self):
         winner = max(self.players)

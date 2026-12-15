@@ -7,9 +7,10 @@ class Round():
         self.deck = deck
 
     def play(self):
+        for player in self.players:
+            print(f"{player.name} has {player.amount_they_have}")
         # use internal functions
         self._shuffle_deck()
-
         self._deal_initial_two_cards_cards_to_each_player()
         self._make_bets()
 
@@ -22,6 +23,12 @@ class Round():
         self._deal_river_card()
         self._make_bets()
 
+        self._declare_round_winner()
+
+    def _define_bets(self):
+        self.bets = Betting(players = self.players)
+        self.round_bet_amount = self.bets.amount_to_wager()        
+
     def _shuffle_deck(self):
         self.deck.shuffle()
 
@@ -29,18 +36,23 @@ class Round():
         for player in self.players:
             two_cards = self.deck.remove_cards(2)
             player.add_cards(two_cards)
+            print(f"{player.name} receives {two_cards[0]}, {two_cards[1]}.")
 
     def _make_bets(self):
-        bets = Betting(players = self.players)
-        wager_amount = bets.amount_to_wager()
-        round_bet_amount = bets.round_bet_amount(wagers = wager_amount)
+        self._define_bets()
         for player in self.players:
-            if player.wants_to_fold(round_bet_amount):
+            if player.wants_to_fold(self.round_bet_amount):
                 self.players.remove(player)
+                print(f"{player.name} folds.")
+            else:
+                print(f"{player.name} bets {self.round_bet_amount}")
 
+        
 
     def _deal_community_cards(self, number_of_cards):
         community_cards = self.deck.remove_cards(number_of_cards)
+        cards = community_cards if isinstance(community_cards, list) else [community_cards]
+        print(f"Everyone receives {', '.join(str(card) for card in cards)}.")
         for player in self.players:
             player.add_cards(community_cards)
 
@@ -52,3 +64,14 @@ class Round():
     
     def _deal_river_card(self):
         self._deal_community_cards(1)
+
+    def _declare_round_winner(self):
+        self._define_bets()
+        for player in self.players:
+            index, hand_name, hand_cards = player.best_hand()
+            hand_card_strings = [str(cards) for cards in hand_cards]
+            hand_card_strings = " and ".join(hand_card_strings)
+            print(f"{player.name} has a {hand_name} with a {hand_card_strings}.")
+            self.bets.players_win_or_lose_wagers(self.round_bet_amount)
+        winner = max(self.players)
+        print(f"The winner is {winner.name} who finishes with {winner.amount_they_have}")
