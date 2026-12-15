@@ -39,11 +39,15 @@ The winner is Boris
 Tests live in the `tests/` directory.
 
 ## TODO:
-- improve betting functionality so it can run within game.py
-- add rounds so current game.py is one round. each round reinitialises with same players carrying over amount they have from last round. Deck and cards reinitialised from scratch
+- All players whent they make a bet should lose amount_they_have into the pot.
+    - if placing a bigger bet with more cards, they should only lose the difference
+    - this way they still lose the money even if they fold 
+    - then winner collects pot at end of round 
+    - currently a bug where winnings are calculated with reach round
 
 ## Credits
 
 Basic game Applied Python Projects from PAKT on coursera.   
 Further work developed out by Andrew Gavin 
+AI LLM was only used for help with debugging as this is a learning project. 
 
