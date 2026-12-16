@@ -45,11 +45,10 @@ class BettingTest(unittest.TestCase):
 
 
     def test_players_gain_or_lose_money_depending_on_cards(self):
-        
-            
         players = [self.player1, self.player2, self.player3]
         betting_obj = Betting(players = players) 
         round_bet = betting_obj.amount_to_wager()
+        betting_obj.player_bets_or_folds(round_bet= round_bet)
         betting_obj.players_win_or_lose_wagers(round_bet = round_bet)
         
         self.assertEqual(
@@ -82,6 +81,7 @@ class BettingTest(unittest.TestCase):
             new_wager,
             100
         )
+
 
   
         

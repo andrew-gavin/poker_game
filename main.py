@@ -11,6 +11,6 @@ player_dict = {"Boris": 100, "Bob": 100}
 
 game = Game(players_dict = player_dict, rounds = 3)
 players, deck = game.setup()
-game = Round(deck = deck, players = players)
-game.play()
+run_game = Round(deck = deck, players = players)
+run_game.play()
 

@@ -1,8 +1,9 @@
 class Player():
-    def __init__(self, name, amount_they_have, hand):
+    def __init__(self, name, amount_they_have, hand, wants_to_fold = False):
         self.name = name
         self.amount_they_have = amount_they_have
         self.hand = hand
+
 
     def __gt__(self, other):
         current_player_best_validator_index = self.best_hand()[0]

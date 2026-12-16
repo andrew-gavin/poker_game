@@ -40,12 +40,12 @@ class Round():
 
     def _make_bets(self):
         self._define_bets()
+        folding_players = self.bets.player_bets_or_folds(round_bet = self.round_bet_amount)
+        for player in folding_players:
+            self.players.remove(player)
+            print(f"{player.name} folds.")
         for player in self.players:
-            if player.wants_to_fold(self.round_bet_amount):
-                self.players.remove(player)
-                print(f"{player.name} folds.")
-            else:
-                print(f"{player.name} bets {self.round_bet_amount}")
+            print(f"{player.name} bets {self.round_bet_amount}")
 
         
 

@@ -18,6 +18,7 @@ class Betting():
     def __init__(self, players):
         self._pot = 0
         self.players = players
+        
 
     @property
     def pot(self):
@@ -40,14 +41,20 @@ class Betting():
         winnings = 0
         winner = self._finds_winner()
         for player in self.players:
-            if player.name != winner:
-                player.lose_money(round_bet)
-                self._pot += round_bet # win the bets of EVERY player 
-        for player in self.players:
             if player.name == winner:
                 player.gain_money(self._pot)
 
+    def player_bets_or_folds(self, round_bet):
+        folding_players = []
+        for player in self.players:
+            if player.wants_to_fold(wager_amount = round_bet):
+                folding_players.append(player)
+            else:
+                player.lose_money(round_bet)
+                self._pot += round_bet
+        return folding_players
     def _finds_winner(self):
         winner = max(self.players)
         return winner.name
+
                 
